@@ -1,66 +1,467 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aryan Rai | Developer Portfolio</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #e2e8f0; line-height: 1.6; }
-    header { background: linear-gradient(135deg, #1e293b, #0f172a); border-bottom: 1px solid #334155; padding: 3.5rem 1.5rem; text-align: center; }
-    header h1 { font-size: 2.5rem; color: #38bdf8; margin-bottom: 0.5rem; }
-    header p { font-size: 1.1rem; color: #94a3b8; }
-    main { max-width: 900px; margin: 2rem auto; padding: 0 1.5rem; }
-    section { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 1.75rem; margin-bottom: 1.75rem; }
-    h2 { color: #38bdf8; margin-bottom: 1rem; font-size: 1.4rem; border-bottom: 1px solid #334155; padding-bottom: 0.4rem; }
-    .badges { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-    .badge { background: #0f172a; border: 1px solid #38bdf8; color: #7dd3fc; padding: 0.35rem 0.85rem; border-radius: 999px; font-size: 0.9rem; font-weight: 500; }
-    .card { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 1.25rem; }
-    .card h3 { color: #f8fafc; margin-bottom: 0.5rem; }
-    .card a, .contact-links a { display: inline-block; margin-top: 0.75rem; margin-right: 1rem; color: #38bdf8; text-decoration: none; font-weight: 600; }
-    .card a:hover, .contact-links a:hover { text-decoration: underline; }
-    footer { text-align: center; padding: 1.5rem; color: #64748b; font-size: 0.9rem; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aryan Rai - BTech CSE student and aspiring full-stack developer.">
+    <title>Aryan Rai | Developer Portfolio</title>
+    <link rel="icon" href="pfp.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===== 1. COLOURS & BASICS ===== */
+        :root {
+            --bg: #0b0d14;
+            --card: rgba(255, 255, 255, 0.05);
+            --line: rgba(255, 255, 255, 0.10);
+            --text: #e8eaf2;
+            --muted: #9aa3b8;
+            --a: #8b5cf6;               /* violet */
+            --b: #22d3ee;               /* cyan   */
+            --grad: linear-gradient(90deg, var(--a), var(--b));
+            --heading: "Space Grotesk", Arial, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: "Inter", Arial, sans-serif;
+            background-color: var(--bg);
+            /* two soft colour glows that stay fixed while you scroll */
+            background-image:
+                radial-gradient(circle at 15% 0%, rgba(139, 92, 246, 0.28), transparent 40%),
+                radial-gradient(circle at 90% 35%, rgba(34, 211, 238, 0.16), transparent 40%);
+            background-attachment: fixed;
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* grain / noise texture laid over the whole page */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            pointer-events: none;
+            opacity: 0.07;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        a { color: var(--b); }
+
+        /* ===== 2. HEADER ===== */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 16px 8%;
+            background: rgba(11, 13, 20, 0.7);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .logo {
+            font-family: var(--heading);
+            font-size: 22px;
+            font-weight: 700;
+            background: var(--grad);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        nav a {
+            position: relative;
+            color: var(--muted);
+            text-decoration: none;
+            margin: 0 12px;
+            transition: color 0.25s ease;
+        }
+
+        nav a::after {                       /* underline that grows on hover */
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background: var(--grad);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover { color: #fff; }
+        nav a:hover::after { width: 100%; }
+
+        /* ===== 3. HERO ===== */
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 40px;
+            min-height: 85vh;
+            padding: 80px 8%;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            font-size: 14px;
+            color: var(--muted);
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 50px;
+        }
+
+        .badge::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #34d399;
+            animation: pulse 1.8s infinite;
+        }
+
+        .hero h1 {
+            font-family: var(--heading);
+            font-size: clamp(36px, 6vw, 64px);
+            line-height: 1.1;
+            margin: 18px 0;
+        }
+
+        .hero h1 span {                      /* moving gradient on the name */
+            background: linear-gradient(90deg, var(--a), var(--b), var(--a));
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shine 4s linear infinite;
+        }
+
+        .hero p { color: var(--muted); font-size: 18px; }
+
+        .buttons { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+
+        .button {
+            display: inline-block;
+            padding: 12px 26px;
+            font-weight: 600;
+            color: #fff;
+            text-decoration: none;
+            background: var(--grad);
+            border-radius: 50px;
+            transition: all 0.25s ease;
+        }
+
+        .button:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(139, 92, 246, 0.5); }
+
+        .button.ghost { background: transparent; border: 1px solid var(--line); }
+        .button.ghost:hover { border-color: var(--b); box-shadow: none; }
+
+        /* profile picture: floating, with a spinning gradient ring */
+        .avatar {
+            position: relative;
+            justify-self: center;
+            width: min(320px, 70vw);
+            aspect-ratio: 1;
+            border-radius: 50%;
+            box-shadow: 0 0 70px rgba(139, 92, 246, 0.45);
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .avatar::before {
+            content: "";
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            background: conic-gradient(var(--a), var(--b), var(--a));
+            animation: spin 6s linear infinite;
+        }
+
+        .avatar img {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 6px solid var(--bg);
+            background: #ddd;
+        }
+
+        /* ===== 4. SECTIONS & CARDS ===== */
+        section { padding: 70px 8%; }
+
+        h2 {
+            font-family: var(--heading);
+            font-size: 32px;
+            margin-bottom: 28px;
+        }
+
+        h2::after {                          /* small gradient bar under every heading */
+            content: "";
+            display: block;
+            width: 60px;
+            height: 4px;
+            margin-top: 8px;
+            border-radius: 4px;
+            background: var(--grad);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            padding: 24px;
+            background: var(--card);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: var(--a);
+            box-shadow: 0 12px 30px rgba(139, 92, 246, 0.25);
+        }
+
+        .card h3 { font-family: var(--heading); margin-bottom: 6px; }
+        .card p { color: var(--muted); margin-bottom: 8px; }
+
+        .card a { text-decoration: none; font-weight: 600; }
+        .card a::after { content: " \2192"; display: inline-block; transition: transform 0.25s ease; }
+        .card a:hover::after { transform: translateX(5px); }
+
+        .skills { display: flex; flex-wrap: wrap; gap: 12px; }
+
+        .skills span {
+            padding: 10px 18px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 50px;
+            transition: all 0.25s ease;
+        }
+
+        .skills span:hover {
+            transform: translateY(-4px);
+            background: var(--grad);
+            border-color: transparent;
+        }
+
+        /* ===== 5. FOOTER ===== */
+        footer {
+            text-align: center;
+            padding: 28px;
+            color: var(--muted);
+            border-top: 1px solid var(--line);
+        }
+
+        /* ===== 6. ANIMATIONS ===== */
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+        @keyframes float  { 50% { transform: translateY(-14px); } }
+        @keyframes spin   { to { transform: rotate(360deg); } }
+        @keyframes shine  { to { background-position: 200% center; } }
+        @keyframes pulse  { 50% { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0); } 0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6); } }
+
+        /* hero text fades in one line after another */
+        .hero-text > * { animation: fadeUp 0.8s both; }
+        .hero-text > *:nth-child(n+2) { animation-delay: 0.15s; }
+        .hero-text > *:nth-child(n+4) { animation-delay: 0.3s; }
+
+        /* other sections fade in as you scroll (modern browsers; others just show normally) */
+        @supports (animation-timeline: view()) {
+            section:not(.hero) > * {
+                animation: fadeUp both;
+                animation-timeline: view();
+                animation-range: entry 0% entry 35%;
+            }
+        }
+
+        /* ===== 7. RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero { grid-template-columns: 1fr; text-align: center; min-height: auto; padding: 50px 8%; }
+            .avatar { order: -1; }
+            .buttons { justify-content: center; }
+        }
+
+        @media (max-width: 600px) {
+            header { flex-direction: column; }
+            nav a { display: inline-block; margin: 5px 8px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { animation: none !important; transition: none !important; }
+        }
+    </style>
 </head>
+
 <body>
-  <header>
-    <h1>Aryan Rai</h1>
-    <p>B.Tech Computer Science & Engineering | K.R. Mangalam University, Sohna | Batch 2026–2030 (Roll No: 2601010240)</p>
-  </header>
-  <main>
-    <section id="about">
-      <h2>About Me</h2>
-      <p>I am a first-year B.Tech CSE undergraduate at K.R. Mangalam University focused on Linux system administration, shell automation, version-controlled software workflows, and REST API integration. I enjoy building reliable command-line tools and clean developer documentation.</p>
-    </section>
-    <section id="skills">
-      <h2>Technical Skills</h2>
-      <div class="badges">
-        <span class="badge">Linux (Ubuntu / WSL2)</span>
-        <span class="badge">Bash Shell Scripting</span>
-        <span class="badge">Git & GitHub</span>
-        <span class="badge">REST APIs (curl & jq)</span>
-        <span class="badge">C Programming (GCC)</span>
-        <span class="badge">Python</span>
-        <span class="badge">HTML5 & CSS3</span>
-        <span class="badge">Markdown Documentation</span>
-      </div>
-    </section>
-    <section id="projects">
-      <h2>Projects</h2>
-      <div class="card">
-        <h3>DeveloperPortfolio-Capstone — Beginner Developer Ecosystem Capstone</h3>
-        <p>A comprehensive repository demonstrating Linux hardware/system diagnostics, automated Bash backup and monitoring utilities, REST API JSON parsing with curl and jq, and career planning documentation.</p>
-        <a href="https://github.com/JustALivingCreature/DeveloperPortfolio-Capstone" target="_blank" rel="noopener">View Repository on GitHub →</a>
-      </div>
-    </section>
-    <section id="contact">
-      <h2>Contact</h2>
-      <div class="contact-links">
-        <a href="https://github.com/JustALivingCreature" target="_blank" rel="noopener">GitHub: github.com/JustALivingCreature</a>
-        <a href="https://www.linkedin.com/in/<your-linkedin-slug>" target="_blank" rel="noopener">LinkedIn Profile</a>
-      </div>
-    </section>
-  </main>
-  <footer>© 2026 Aryan Rai • Hosted on GitHub Pages</footer>
+
+<header>
+    <span class="logo">Aryan Rai</span>
+    <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-text">
+        <span class="badge">BTech CSE | K.R. Mangalam University</span>
+        <h1>Hi, I'm <span>Aryan Rai</span></h1>
+        <p>Exploring Software Development and Full-Stack Development</p>
+        <p>Python, DSA, Linux and the web, one project at a time.</p>
+        <div class="buttons">
+            <a class="button" href="#projects">Explore My Work</a>
+            <a class="button ghost" href="#contact">Contact Me</a>
+        </div>
+    </div>
+    <div class="avatar">
+        <img src="pfp.png" width="320" height="320"
+             alt="Aryan Rai's profile picture: a hand-drawn manga character with big curly hair">
+    </div>
+</section>
+
+<section id="about">
+    <h2>About Me</h2>
+    <div class="grid">
+        <div class="card">
+            <p>
+                I am a Computer Science and Engineering student at
+                K.R. Mangalam University, Gurugram.
+                I am interested in programming, problem-solving,
+                Linux, and software development.
+            </p>
+            <p>
+                I am continuously learning and building projects
+                to strengthen my technical skills.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="skills">
+    <h2>Technical Skills</h2>
+    <div class="skills">
+        <span>Python</span>
+        <span>Linux</span>
+        <span>Bash</span>
+        <span>Git</span>
+        <span>GitHub</span>
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>DSA</span>
+        <span>Database Fundamentals</span>
+    </div>
+</section>
+
+<section id="projects">
+    <h2>Featured Projects</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>CSE103 Lab Repository</h3>
+            <p>My repository for CSE103 programming lab work and practical exercises.</p>
+            <a href="https://github.com/JustALivingCreature/cse103-lab-LAB3"
+               target="_blank" rel="noopener">View Repository</a>
+        </div>
+
+        <div class="card">
+            <h3>Developer Portfolio</h3>
+            <p>My personal portfolio website built using HTML and CSS.</p>
+            <a href="https://github.com/JustALivingCreature/developer-portfolio"
+               target="_blank" rel="noopener">View Source Code</a>
+        </div>
+
+        <div class="card">
+            <h3>Quizora</h3>
+            <p>An interactive quiz web application for testing your knowledge in the browser.</p>
+            <a href="https://justalivingcreature.github.io/Quizora/"
+               target="_blank" rel="noopener">Try It Live</a>
+            <br>
+            <a href="https://github.com/JustALivingCreature/Quizora"
+               target="_blank" rel="noopener">View Source Code</a>
+        </div>
+    </div>
+</section>
+
+<section id="achievements">
+    <h2>Achievements &amp; Learning</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>HackerRank</h3>
+            <p>Completed Python Basic certification.</p>
+            <a href="https://www.hackerrank.com/profile/aryanrai123654"
+               target="_blank" rel="noopener">View Profile</a>
+        </div>
+
+        <div class="card">
+            <h3>LeetCode</h3>
+            <p>Practising problem-solving with Python.</p>
+            <a href="https://leetcode.com/u/JustALivingCreature/"
+               target="_blank" rel="noopener">View Profile</a>
+        </div>
+
+        <div class="card">
+            <h3>freeCodeCamp</h3>
+            <p>Completed Cat Photo App and Cafe Menu exercises.</p>
+            <a href="https://www.freecodecamp.org/fcc-21633c31-925e-4251-9ea5-c749d6cb0253"
+               target="_blank" rel="noopener">View Profile</a>
+        </div>
+    </div>
+</section>
+
+<section id="roadmap">
+    <h2>Learning Roadmap</h2>
+    <div class="grid">
+        <div class="card">
+            <p><strong>Specialisation Interest:</strong> Software / Full-Stack Development</p>
+            <p><strong>Current Focus:</strong> Python, DSA, Web Development, Linux and Git.</p>
+            <a href="LEARNING_ROADMAP.md">View Learning Roadmap</a>
+        </div>
+        <div class="card">
+            <h3>Progress Tracker</h3>
+            <a href="PROGRESS.md">View My Progress</a>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Connect With Me</h2>
+    <div class="grid">
+        <div class="card">
+            <p>GitHub:
+                <a href="https://github.com/JustALivingCreature"
+                   target="_blank" rel="noopener">JustALivingCreature</a>
+            </p>
+            <p>LinkedIn:
+                <a href="https://www.linkedin.com/in/aryan-rai-68a93a430/"
+                   target="_blank" rel="noopener">LinkedIn Profile</a>
+            </p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Aryan Rai | Developer Portfolio</p>
+</footer>
+
 </body>
 </html>
