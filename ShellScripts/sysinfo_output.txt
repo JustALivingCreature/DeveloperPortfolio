@@ -1,0 +1,14 @@
+============================================================
+System Report | Name: Aryan Rai | Roll No: 2601010240 | Date: Tue Dec  1 18:17:24 UTC 2026
+============================================================
+CPU Model : Intel(R) Core(TM) i5-7200U CPU @ 2.50GHz
+CPU Cores : 4
+Memory    : Total: 3.8Gi | Used: 439Mi
+------------------------------------------------------------
+Top 3 Processes by CPU Usage:
+    PID COMMAND         %CPU
+      1 systemd          0.8
+    104 systemd-udevd    0.2
+    508 bash             0.2
+============================================================
+Report generated successfully.
