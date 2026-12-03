@@ -79,7 +79,7 @@ I am interested in developing my skills in frontend development, backend program
 | GitHub | [JustALivingCreature](https://github.com/JustALivingCreature) |
 | LinkedIn | [Aryan Rai](https://www.linkedin.com/in/aryan-rai-68a93a430/) |
 | LeetCode | [JustALivingCreature](https://leetcode.com/u/JustALivingCreature/) |
-| HackerRank | [aryanrai123654](https://www.hackerrank.com/profile/aryanrai123654) |
+| HackerRank | [aryanrai123654](https://www.hackerrank.com/certificates/iframe/fc31c076f6fa) |
 | freeCodeCamp | [My Profile](https://www.freecodecamp.org/fcc-21633c31-925e-4251-9ea5-c749d6cb0253) |
 
 ---
